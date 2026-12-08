@@ -20,6 +20,7 @@
     <script>
       /* Pick the theme before first paint: saved choice, else the device setting. */
       (function () {
+        document.documentElement.classList.add("js");
         var t;
         try { t = localStorage.getItem("rk-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
@@ -36,6 +37,8 @@
         } catch (e) {}
       })();
     </script>
+    <!-- server/services/pages.ts fills #rk-static with the page text for crawlers that don't run JS -->
+    <style>.js #rk-static{display:none}</style>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RowKneetLabs" />
@@ -96,14 +99,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <h1>Ronit Baniya Gupta</h1>
-      <p>
-        Computer engineering student in Pokhara, Nepal. I design circuits, write the firmware
-        that runs them, and build the apps that control them.
-      </p>
-      <p>Email: <a href="mailto:ronitbaniya68@gmail.com">ronitbaniya68@gmail.com</a></p>
-    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

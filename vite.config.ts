@@ -3,6 +3,9 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+/* On Vercel the build renames index.html to shell.html so every page goes
+   through the API function (live crawler text, see server/services/pages.ts). */
+const SHELL = process.env.VERCEL ? "shell.html" : "index.html";
 const DEV_API_TARGET = process.env.API_TARGET || "http://localhost:3001";
 
 export default defineConfig({
@@ -42,7 +45,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html}", "**/*.{woff2,svg}"],
         globIgnores: ["**/resume.pdf"],
-        navigateFallback: "/index.html",
+        navigateFallback: `/${SHELL}`,
+        manifestTransforms: [async (entries) => ({ manifest: entries.map((e) => (e.url === "index.html" ? { ...e, url: SHELL } : e)) })],
         navigateFallbackDenylist: [/^\/api\//, /^\/terminal$/, /^\/resume\.pdf$/],
         runtimeCaching: [
           {

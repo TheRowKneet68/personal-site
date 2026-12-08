@@ -8,7 +8,9 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
     { "source": "/resume.pdf", "destination": "/api" },
-    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+    { "source": "/llms.txt", "destination": "/api" },
+    { "source": "/sitemap.xml", "destination": "/api" },
+    { "source": "/((?!.*\\.).*)", "destination": "/api" }
   ],
   "headers": [
     {

@@ -1,5 +1,6 @@
 import express from "express";
 import { getResume } from "./controllers/content.controller.js";
+import { getLlmsTxt, getPage, getSitemap } from "./controllers/page.controller.js";
 import { env } from "./config/env.js";
 import { api } from "./routes/index.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
@@ -68,6 +69,11 @@ app.use((req, res, next) => {
 // vercel.json rewrites /resume.pdf to the function with the original path intact
 app.get("/resume.pdf", getResume);
 app.use("/api", api);
+
+// Public pages + crawler files, rendered from live content (vercel.json rewrites them here).
+app.get("/llms.txt", getLlmsTxt);
+app.get("/sitemap.xml", getSitemap);
+app.get(/^\/(?!api\/)[^.]*$/, getPage);
 
 app.use(notFound);
 app.use(errorHandler);

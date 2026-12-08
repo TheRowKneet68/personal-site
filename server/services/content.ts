@@ -35,6 +35,7 @@ export interface ProfileRecord {
   principles: { title: string; note: string }[];
   journey: ExperienceEntry[];
   fun_facts: string[];
+  about?: string[];
   testimonials?: { quote: string; source: string }[];
   featured_in?: { name: string; url: string; images?: string[] }[];
   /** Admin-picked site colours; absent = the built-in palette. */
