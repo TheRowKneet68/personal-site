@@ -284,6 +284,7 @@ export function ImageList({
       {uploadImage ? (
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <UploadButton multiple busy={uploading} label="Add images" onFiles={(f) => void handleFiles(f)} />
+          <AddButton label="Add image URL" onClick={() => onChange([...value, ""])} />
           <span className="text-[0.82rem] text-ink-faint">You can pick several files. The first image is the cover.</span>
           {uploadError ? <span className="text-[0.85rem] text-warn">{uploadError}</span> : null}
         </div>
