@@ -134,7 +134,7 @@ export function Recognition() {
             </div>
             <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
               {outlets.map((o) => (
-                <li key={o.name}>
+                <li key={o.url || o.name}>
                   <a href={o.url} target="_blank" rel="noopener noreferrer" className="group block">
                     {o.images?.[0] ? (
                       <img

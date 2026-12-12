@@ -40,7 +40,7 @@ export function ProjectVisual({
       <figure>
         <ul className="grid grid-cols-3 gap-2 sm:gap-3">
           {press.map((o) => (
-            <li key={o.name}>
+            <li key={o.url || o.name}>
               <a href={o.url} target="_blank" rel="noopener noreferrer" className="group block">
                 <img
                   src={o.images?.[0]}

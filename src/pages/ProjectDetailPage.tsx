@@ -287,7 +287,7 @@ export function ProjectDetailPage() {
           <Chapter title="In the press">
             <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
               {press.map((o) => (
-                <li key={o.name}>
+                <li key={o.url || o.name}>
                   <a href={o.url} target="_blank" rel="noopener noreferrer" className="link font-medium">
                     {o.name}
                   </a>
