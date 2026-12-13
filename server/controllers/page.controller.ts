@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { storage } from "../services/storage.js";
-import { renderLlmsTxt, renderPage, renderSitemap } from "../services/pages.js";
+import { renderLlmsTxt, renderPage, renderSitemap, statusFor } from "../services/pages.js";
 
 const SITE = (process.env.VITE_SITE_URL ?? "https://www.ronitbaniyagupta.com.np").replace(/\/$/, "");
 
@@ -25,10 +25,17 @@ function loadShell(origin: string): Promise<string> {
 
 /** GET any public page - the SPA shell with that page's text pre-filled from live content. */
 export async function getPage(req: Request, res: Response): Promise<void> {
+  // one URL per page: /projects/x/ -> /projects/x (otherwise it's a duplicate of the canonical).
+  // Leading slashes collapsed so "//evil.com/" can't become an off-site redirect.
+  if (req.path.length > 1 && req.path.endsWith("/")) {
+    const q = req.originalUrl.indexOf("?");
+    res.redirect(301, (req.path.replace(/^\/+/, "/").replace(/\/+$/, "") || "/") + (q >= 0 ? req.originalUrl.slice(q) : ""));
+    return;
+  }
   const own = `${req.protocol}://${req.get("host")}`;
   const shell = await loadShell(own).catch(() => loadShell(SITE));
   const content = await storage.getContent();
-  res.type("html").send(renderPage(shell, content, req.path, SITE));
+  res.status(statusFor(content, req.path)).type("html").send(renderPage(shell, content, req.path, SITE));
 }
 
 /** GET /llms.txt - plain-text site summary for LLMs, from live content. */

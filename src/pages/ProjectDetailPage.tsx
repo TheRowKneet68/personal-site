@@ -6,7 +6,6 @@ import { useSeo } from "../hooks/useSeo";
 import { Button } from "../components/Button";
 import { StatusBadge, TechList } from "../components/Badges";
 import { ProjectVisual } from "../components/ProjectVisual";
-import { SITE } from "../lib/constants";
 import { diagramFor } from "../lib/diagrams";
 import {
   byPlacement,
@@ -115,14 +114,7 @@ export function ProjectDetailPage() {
           title: `${project.title}: ${clean(project.tagline)} | Ronit Baniya Gupta`,
           description: clean(project.description),
           path: `/projects/${project.id}`,
-          jsonLd: {
-            "@context": "https://schema.org",
-            "@type": "CreativeWork",
-            name: project.title,
-            description: clean(project.description),
-            dateCreated: project.year,
-            creator: { "@type": "Person", name: SITE.name, url: SITE.url },
-          },
+          type: "article",
         }
       : loading
         ? { title: "Ronit Baniya Gupta", description: "Projects by Ronit Baniya Gupta.", path: `/projects/${id ?? ""}` }

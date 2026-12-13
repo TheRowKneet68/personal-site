@@ -43,18 +43,7 @@ export function ConnectPage() {
     title: "Ronit Baniya Gupta | Connect",
     description:
       "Connect with Ronit Baniya Gupta - RowKneetLabs. Find his social profiles, projects, contact information and website.",
-    canonical: CONNECT_URL,
-    jsonLd: profile
-      ? {
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: profile.name,
-          alternateName: profile.handle,
-          jobTitle: profile.role,
-          url: CONNECT_URL,
-          sameAs: links.map((l) => l.url),
-        }
-      : undefined,
+    path: "/connect",
   });
 
   useEffect(() => {

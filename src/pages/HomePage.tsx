@@ -8,21 +8,6 @@ import { Numbers } from "../sections/Numbers";
 import { About } from "../sections/About";
 import { Contact } from "../sections/Contact";
 import { SITE } from "../lib/constants";
-import type { Profile } from "../types";
-
-function jsonLd(profile: Profile) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    alternateName: profile.handle,
-    jobTitle: profile.role,
-    url: SITE.url,
-    email: `mailto:${profile.email}`,
-    address: { "@type": "PostalAddress", addressLocality: profile.location, addressCountry: "Nepal" },
-    sameAs: Object.values(profile.socials ?? {}),
-  };
-}
 
 export function HomePage() {
   const { status, profile, reload } = useData();
@@ -31,7 +16,7 @@ export function HomePage() {
     title: "Ronit Baniya Gupta, embedded systems and IoT engineer",
     description:
       "Computer engineering student in Pokhara, Nepal. I design circuits, write the firmware that runs them, and build the apps that control them. Suraksha360, SwiftIgnite, GRAVAS and more.",
-    jsonLd: profile ? jsonLd(profile) : undefined,
+    path: "/",
   });
 
   // Silent auto-retry: transient mobile/serverless hiccups heal themselves.
