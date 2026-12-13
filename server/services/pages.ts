@@ -75,7 +75,7 @@ const FACTS = {
   company: { name: "Suraksha Ghar", slogan: "Built For Those Who Don't Compromise" },
   club: { name: "Computer Association of Pokhara Engineering College (CAPEC)" },
   /** profiles that aren't in the admin's social links */
-  extraProfiles: ["https://www.instagram.com/ronibaniya/"],
+  extraProfiles: [] as string[],
 };
 
 /** Placements worth listing as awards (not "Participant", "Presented"...). */
