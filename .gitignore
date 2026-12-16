@@ -26,3 +26,6 @@ server/data.dynamic.json
 
 # browser automation artifacts
 .playwright-mcp/
+
+# kit code download (Arduino sketches only, safe to publish)
+!public/kit/electronics-kit-code.zip

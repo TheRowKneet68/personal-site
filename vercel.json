@@ -6,6 +6,8 @@
     "VERCEL_API_FUNCTION_BUNDLING": "0"
   },
   "rewrites": [
+    { "source": "/kit", "destination": "/kit/index.html" },
+    { "source": "/kit/", "destination": "/kit/index.html" },
     { "source": "/api/(.*)", "destination": "/api" },
     { "source": "/resume.pdf", "destination": "/api" },
     { "source": "/llms.txt", "destination": "/api" },
